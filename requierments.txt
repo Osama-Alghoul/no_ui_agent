@@ -5,3 +5,5 @@ langchain-anthropic
 wikipedia
 pydantic
 python-dotenv
+ddgs
+duckduckgo-search
