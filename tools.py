@@ -10,6 +10,23 @@ SEARCH_BACKENDS = "bing"
 SEARCH_ATTEMPTS = 3  # Bing intermittently returns no results; retry before giving up
 
 
+def save_to_txt(data: str, filename: str = "research_output.txt"):
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    formatted_text = f"--- Research Output ---\nTimestamp: {timestamp}\n\n{data}\n\n"
+
+    with open(filename, "a", encoding="utf-8") as f:
+        f.write(formatted_text)
+
+    return f"Research output saved to {filename}."
+
+
+save_tool = Tool(
+    name="save_text_to_file",
+    func=save_to_txt,
+    description="Save text to a file.",
+)
+
+
 def web_search(query: str) -> str:
     error = None
     for _ in range(SEARCH_ATTEMPTS):
