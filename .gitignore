@@ -3,3 +3,5 @@
 venv/
 
 research_output.txt
+__pycache__/
+*.pyc
